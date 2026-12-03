@@ -19,6 +19,9 @@ cp .env.example .env   # opcional: todas as variáveis têm valor padrão
 ## Uso
 
 ```bash
+# Todas as temporadas disponíveis na API (2023 até o ano corrente)
+poetry run python -m f1
+
 # Um evento (GP) específico
 poetry run python -m f1 --year 2024 --meeting-key 1229
 
@@ -34,12 +37,15 @@ duckdb data/f1.duckdb "SELECT driver_number, min(lap_duration) FROM laps GROUP B
 
 ## Desenvolvimento
 
+Atalhos definidos com [taskipy](https://github.com/taskipy/taskipy) (`poetry run task --list`):
+
 ```bash
-poetry run ruff check --fix .
-poetry run ruff format .
-poetry run pytest --cov=src/f1 --cov-report=term-missing --cov-fail-under=50
-poetry run mkdocs serve
+poetry run task lint   # ruff check --fix . && ruff format .
+poetry run task test   # pytest com cobertura mínima de 50%
+poetry run task docs   # mkdocs build --strict
 ```
+
+Para ver a documentação localmente: `poetry run mkdocs serve`.
 
 ## Documentação
 

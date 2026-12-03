@@ -23,7 +23,7 @@ Grupos de dependências:
 | Grupo | Pacotes |
 |---|---|
 | produção | `httpx`, `polars`, `duckdb`, `pydantic-settings` |
-| `dev` | `ruff`, `pytest`, `pytest-cov`, `pytest-mock`, `respx` |
+| `dev` | `ruff`, `pytest`, `pytest-cov`, `pytest-mock`, `respx`, `taskipy` |
 | `docs` | `mkdocs-material`, `mkdocstrings[python]` |
 
 ## Variáveis de ambiente
@@ -41,6 +41,16 @@ não é versionado. A API histórica da OpenF1 não exige credenciais.
 | `REQUEST_INTERVAL_SECONDS` | `0.5` | Intervalo mínimo entre chamadas à API (s) |
 
 ## Comandos de qualidade
+
+Atalhos com `taskipy` (definidos em `[tool.taskipy.tasks]` no `pyproject.toml`):
+
+| Comando | Executa |
+|---|---|
+| `poetry run task lint` | `ruff check --fix .` e `ruff format .` |
+| `poetry run task test` | `pytest --cov=src/f1 --cov-report=term-missing --cov-fail-under=50` |
+| `poetry run task docs` | `mkdocs build --strict` |
+
+Comandos equivalentes, sem atalho:
 
 ```bash
 poetry run ruff check --fix .

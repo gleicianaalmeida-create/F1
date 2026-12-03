@@ -8,16 +8,18 @@ from f1.extract.api_client import OpenF1Client, Record
 logger = logging.getLogger(__name__)
 
 
-def fetch_meetings(client: OpenF1Client, year: int) -> list[Record]:
-    """Busca os eventos (GPs e testes) de um ano.
+def fetch_meetings(client: OpenF1Client, year: int | None = None) -> list[Record]:
+    """Busca os eventos (GPs e testes) de um ano ou de todas as temporadas.
 
     Args:
         client: Cliente da API.
-        year: Temporada (2023 em diante).
+        year: Temporada (2023 em diante). None busca os eventos de todos os anos.
 
     Returns:
         Registros brutos do endpoint `meetings`.
     """
+    if year is None:
+        return client.get(MEETINGS.name)
     return client.get(MEETINGS.name, year=year)
 
 

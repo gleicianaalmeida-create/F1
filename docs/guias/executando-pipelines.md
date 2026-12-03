@@ -3,13 +3,13 @@
 ## CLI
 
 ```bash
-poetry run python -m f1 --year <ano> [--meeting-key <k>] [--endpoint <nome> ...] [--log-level <nível>]
+poetry run python -m f1 [--year <ano> [--meeting-key <k>]] [--endpoint <nome> ...] [--log-level <nível>]
 ```
 
 | Argumento | Obrigatório | Descrição |
 |---|---|---|
-| `--year` | sim | Temporada, de 2023 em diante |
-| `--meeting-key` | não | Processa só este evento |
+| `--year` | não | Temporada, de 2023 em diante. Padrão: todas as temporadas disponíveis na API, de 2023 até o ano corrente (temporadas futuras só têm calendário e são ignoradas) |
+| `--meeting-key` | não | Processa só este evento; exige `--year` |
 | `--endpoint` | não | Endpoint por sessão; repita para vários. Padrão: todos (`drivers`, `laps`, `pit`, `stints`, `session_result`, `starting_grid`, `weather`) |
 | `--log-level` | não | `DEBUG`, `INFO` (padrão), `WARNING` ou `ERROR` |
 
@@ -18,6 +18,9 @@ poetry run python -m f1 --year <ano> [--meeting-key <k>] [--endpoint <nome> ...]
 ## Exemplos
 
 ```bash
+# Todas as temporadas disponíveis
+poetry run python -m f1
+
 # Um evento: descubra o meeting_key em https://api.openf1.org/v1/meetings?year=2024
 poetry run python -m f1 --year 2024 --meeting-key 1229
 

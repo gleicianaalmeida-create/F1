@@ -52,6 +52,43 @@ def test_run_extracts_transforms_and_loads(api, settings):
         ).fetchone() == (1,)
 
 
+def test_run_without_year_processes_all_available_seasons(api, settings, mocker):
+    mocker.patch("f1.pipelines.main_pipeline.date").today.return_value.year = 2024
+
+    def get(endpoint, **filters):
+        if endpoint == "meetings":
+            assert filters == {}
+            return [
+                {"meeting_key": 1, "year": 2023},
+                {"meeting_key": 2, "year": 2024},
+                {"meeting_key": 3, "year": 2025},  # temporada futura: só calendário
+            ]
+        if endpoint == "sessions":
+            key = filters["meeting_key"]
+            return [{"session_key": key * 10, "meeting_key": key}]
+        return []
+
+    api.get.side_effect = get
+
+    summary = run(settings=settings, client=api, endpoints=["laps"])
+
+    assert summary.ok
+    assert summary.sessions == 2
+    data = settings.f1_data_dir
+    assert (data / "meetings" / "year=2023" / "meeting_key=1.parquet").exists()
+    assert (data / "meetings" / "year=2024" / "meeting_key=2.parquet").exists()
+    assert not (data / "meetings" / "year=2025").exists()
+    assert ("sessions", {"meeting_key": 3}) not in [
+        (c.args[0], c.kwargs) for c in api.get.call_args_list
+    ]
+
+
+def test_run_rejects_meeting_key_without_year(api, settings):
+    with pytest.raises(ValueError, match="meeting_key"):
+        run(meeting_key=1229, settings=settings, client=api)
+    api.get.assert_not_called()
+
+
 def test_run_is_idempotent(api, settings):
     run(2024, settings=settings, client=api)
     run(2024, settings=settings, client=api)

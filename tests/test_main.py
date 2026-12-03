@@ -31,6 +31,20 @@ def test_parser_defaults():
     assert args.log_level == "INFO"
 
 
+def test_main_runs_all_seasons_without_year(run_mock):
+    assert main([]) == 0
+
+    run_mock.assert_called_once_with(None, None, SESSION_ENDPOINTS)
+
+
+def test_main_rejects_meeting_key_without_year(run_mock):
+    with pytest.raises(SystemExit) as info:
+        main(["--meeting-key", "1229"])
+
+    assert info.value.code == 2
+    run_mock.assert_not_called()
+
+
 @pytest.mark.parametrize("year", ["2022", "abc"])
 def test_parser_rejects_invalid_year(year, capsys):
     with pytest.raises(SystemExit) as info:
