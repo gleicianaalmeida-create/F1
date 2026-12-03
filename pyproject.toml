@@ -1,0 +1,70 @@
+[project]
+name = "f1"
+version = "0.1.0"
+description = "Pipeline ETL de dados históricos da OpenF1 para Parquet e DuckDB."
+authors = [
+    {name = "Gleiciana Almeida",email = "gleicianaaparecida@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14.2,<4.0"
+dependencies = [
+    "httpx (>=0.29.0,<0.30.0)",
+    "polars (>=2.2.0,<3.0.0)",
+    "duckdb (>=2.0.1,<3.0.0)",
+    "pydantic-settings (>=2.16.4,<3.0.0)",
+    "dash (>=4.5.2,<5.0.0)",
+    "plotly (>=7.2.0,<8.0.0)",
+    "streamlit (>=1.68.0,<2.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "f1", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.6,<0.18.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "pytest-mock (>=3.17.0,<4.0.0)",
+    "respx (>=0.23.1,<0.24.0)",
+    "taskipy (>=1.14.1,<2.0.0)"
+]
+docs = [
+    "mkdocs-material (>=9.8.2,<10.0.0)",
+    "mkdocstrings[python] (>=1.0.8,<2.0.0)"
+]
+
+[tool.taskipy.tasks]
+test = { cmd = "pytest --cov=src/f1 --cov-report=term-missing --cov-fail-under=50", help = "Testes com cobertura mínima de 50%" }
+lint = { cmd = "ruff check --fix . && ruff format .", help = "Lint com correções e formatação (Ruff)" }
+docs = { cmd = "mkdocs build --strict", help = "Build da documentação em modo estrito" }
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "ANN", "D", "T20"]
+ignore = ["D100", "D104"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN", "D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["src/f1"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 50
+show_missing = true
