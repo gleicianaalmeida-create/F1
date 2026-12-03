@@ -1,0 +1,22 @@
+# Ambiente
+.venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Testes e cobertura
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# Documentação gerada
+site/
+
+# Dados gerados pelo pipeline
+data/
+*.duckdb
+*.duckdb.wal

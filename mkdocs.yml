@@ -1,0 +1,49 @@
+site_name: F1 · Pipeline de dados OpenF1
+site_description: Pipeline ETL de dados históricos da OpenF1 para Parquet e DuckDB.
+docs_dir: docs
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: false
+            show_root_heading: true
+            members_order: source
+
+nav:
+  - Início: index.md
+  - Setup: setup.md
+  - Arquitetura: arquitetura.md
+  - Dicionário de dados: dicionario-de-dados.md
+  - Guias:
+      - Executando os pipelines: guias/executando-pipelines.md
+  - Referência do código: referencia.md
