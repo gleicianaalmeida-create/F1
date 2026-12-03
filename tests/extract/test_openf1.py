@@ -15,6 +15,12 @@ def test_fetch_meetings_filters_by_year(client):
     client.get.assert_called_once_with("meetings", year=2024)
 
 
+def test_fetch_meetings_without_year_fetches_all_seasons(client):
+    fetch_meetings(client)
+
+    client.get.assert_called_once_with("meetings")
+
+
 def test_fetch_sessions_filters_by_meeting(client):
     fetch_sessions(client, 1229)
 

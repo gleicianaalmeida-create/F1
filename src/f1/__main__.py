@@ -1,4 +1,4 @@
-"""CLI do pipeline: `poetry run python -m f1 --year 2024`."""
+"""CLI do pipeline: `poetry run python -m f1` (todas as temporadas) ou `--year 2024`."""
 
 import argparse
 import logging
@@ -42,8 +42,12 @@ def build_parser() -> argparse.ArgumentParser:
         prog="python -m f1",
         description="Extrai dados históricos da OpenF1 para Parquet e DuckDB.",
     )
-    parser.add_argument("--year", type=_year, required=True, help="Temporada (2023 em diante).")
-    parser.add_argument("--meeting-key", type=int, help="Processa só este evento.")
+    parser.add_argument(
+        "--year",
+        type=_year,
+        help="Temporada (2023 em diante). Padrão: todas as temporadas disponíveis na API.",
+    )
+    parser.add_argument("--meeting-key", type=int, help="Processa só este evento (exige --year).")
     parser.add_argument(
         "--endpoint",
         action="append",
@@ -65,7 +69,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     Returns:
         Código de saída: 0 em sucesso, 1 se houve falhas.
     """
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.meeting_key is not None and args.year is None:
+        parser.error("--meeting-key exige --year")
     configure_logging(args.log_level)
     endpoints = tuple(dict.fromkeys(args.endpoint)) if args.endpoint else SESSION_ENDPOINTS
 

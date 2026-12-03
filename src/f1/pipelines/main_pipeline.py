@@ -6,6 +6,7 @@ from collections import Counter
 from collections.abc import Sequence
 from contextlib import ExitStack
 from dataclasses import dataclass, field
+from datetime import date
 
 from f1.config.endpoints import MEETINGS, MIN_YEAR, SESSION_ENDPOINTS, SESSIONS
 from f1.config.settings import Settings, get_settings
@@ -157,23 +158,94 @@ def _select_meetings(meetings: list[Record], meeting_key: int | None) -> list[Re
     return active
 
 
-def run(
+def _process_year(
+    client: OpenF1Client,
     year: int,
+    meetings: list[Record],
+    meeting_key: int | None,
+    endpoints: Sequence[str],
+    settings: Settings,
+    summary: PipelineSummary,
+) -> None:
+    """Processa os eventos de uma temporada: meetings, sessions e endpoints por sessão.
+
+    A falha de um evento é registrada no resumo e não interrompe os demais.
+
+    Args:
+        client: Cliente da API.
+        year: Temporada (partição).
+        meetings: Eventos da temporada.
+        meeting_key: Processa só este evento, se informado.
+        endpoints: Endpoints por sessão a extrair.
+        settings: Configurações do pipeline.
+        summary: Resumo da execução, atualizado no lugar.
+    """
+    for meeting in _select_meetings(meetings, meeting_key):
+        key = int(meeting["meeting_key"])
+        meeting_partition = Partition(year=year, key="meeting_key", value=key)
+        try:
+            _store(MEETINGS.name, [meeting], meeting_partition, settings, summary)
+            sessions = filter_active(fetch_sessions(client, key))
+            _store(SESSIONS.name, sessions, meeting_partition, settings, summary)
+        except F1Error as exc:
+            logger.exception(
+                "Falha ao processar evento",
+                extra={"pipeline": PIPELINE_NAME, "meeting_key": key},
+            )
+            summary.failures.append(f"meeting_key={key}: {exc}")
+            continue
+
+        for session in sessions:
+            _process_session(
+                client, int(session["session_key"]), year, endpoints, settings, summary
+            )
+            summary.sessions += 1
+
+
+def _group_by_year(meetings: list[Record], last_year: int) -> dict[int, list[Record]]:
+    """Agrupa os eventos de todas as temporadas por ano.
+
+    Mantém só os anos entre `MIN_YEAR` e `last_year`: a OpenF1 já publica o calendário
+    de temporadas futuras, que ainda não têm dados de sessão.
+
+    Args:
+        meetings: Eventos de todos os anos.
+        last_year: Último ano a processar (normalmente o ano corrente).
+
+    Returns:
+        Eventos por ano, em ordem crescente de ano.
+    """
+    by_year: dict[int, list[Record]] = {}
+    for meeting in meetings:
+        year = meeting.get("year")
+        if isinstance(year, int) and MIN_YEAR <= year <= last_year:
+            by_year.setdefault(year, []).append(meeting)
+    skipped = sorted({m.get("year") for m in meetings} - by_year.keys(), key=str)
+    if skipped:
+        logger.info("Temporada(s) ignorada(s) por estarem fora do intervalo: %s", skipped)
+    return dict(sorted(by_year.items()))
+
+
+def run(
+    year: int | None = None,
     meeting_key: int | None = None,
     endpoints: Sequence[str] = SESSION_ENDPOINTS,
     *,
     settings: Settings | None = None,
     client: OpenF1Client | None = None,
 ) -> PipelineSummary:
-    """Executa o pipeline completo para um ano ou um evento.
+    """Executa o pipeline completo para todas as temporadas, um ano ou um evento.
 
-    Fluxo: busca os eventos do ano, depois as sessões de cada evento, depois cada
-    endpoint de cada sessão; grava tudo em Parquet e atualiza as views do DuckDB.
+    Fluxo: busca os eventos, depois as sessões de cada evento, depois cada endpoint
+    de cada sessão; grava tudo em Parquet e atualiza as views do DuckDB.
     `meetings` e `sessions` são sempre gravados. Reprocessar substitui as partições.
 
+    Sem `year`, processa todas as temporadas disponíveis na API, de 2023 até o ano
+    corrente (temporadas futuras só têm calendário e são ignoradas).
+
     Args:
-        year: Temporada (2023 em diante).
-        meeting_key: Processa só este evento, se informado.
+        year: Temporada (2023 em diante). None processa todas as temporadas.
+        meeting_key: Processa só este evento, se informado. Exige `year`.
         endpoints: Endpoints por sessão a extrair. Padrão: todos os do MVP.
         settings: Configurações. Padrão: lidas do ambiente.
         client: Cliente da API. Padrão: criado a partir das configurações.
@@ -183,10 +255,14 @@ def run(
 
     Raises:
         ValueError: Se o ano, o evento ou algum endpoint for inválido.
-        ExtractionError: Se não for possível buscar os eventos do ano.
+        ExtractionError: Se não for possível buscar os eventos.
         LoadError: Se a atualização das views do DuckDB falhar.
     """
-    validate_year(year)
+    if year is None:
+        if meeting_key is not None:
+            raise ValueError("meeting_key exige que o ano seja informado")
+    else:
+        validate_year(year)
     invalid = [e for e in endpoints if e not in SESSION_ENDPOINTS]
     if invalid:
         raise ValueError(f"Endpoints inválidos: {invalid}. Válidos: {list(SESSION_ENDPOINTS)}")
@@ -210,27 +286,16 @@ def run(
                 )
             )
 
-        meetings = _select_meetings(fetch_meetings(client, year), meeting_key)
-        for meeting in meetings:
-            key = int(meeting["meeting_key"])
-            meeting_partition = Partition(year=year, key="meeting_key", value=key)
-            try:
-                _store(MEETINGS.name, [meeting], meeting_partition, settings, summary)
-                sessions = filter_active(fetch_sessions(client, key))
-                _store(SESSIONS.name, sessions, meeting_partition, settings, summary)
-            except F1Error as exc:
-                logger.exception(
-                    "Falha ao processar evento",
-                    extra={"pipeline": PIPELINE_NAME, "meeting_key": key},
-                )
-                summary.failures.append(f"meeting_key={key}: {exc}")
-                continue
+        if year is None:
+            seasons = _group_by_year(fetch_meetings(client), date.today().year)
+        else:
+            seasons = {year: fetch_meetings(client, year)}
+        logger.info("Temporada(s) a processar: %s", list(seasons))
 
-            for session in sessions:
-                _process_session(
-                    client, int(session["session_key"]), year, endpoints, settings, summary
-                )
-                summary.sessions += 1
+        for season, season_meetings in seasons.items():
+            _process_year(
+                client, season, season_meetings, meeting_key, endpoints, settings, summary
+            )
 
     summary.views = refresh_views(settings.f1_duckdb_path, settings.f1_data_dir)
     logger.info(
@@ -238,7 +303,7 @@ def run(
         len(summary.failures),
         extra={
             "pipeline": PIPELINE_NAME,
-            "year": year,
+            "year": year if year is not None else list(seasons),
             "records": sum(summary.records.values()),
             "duration_s": round(time.perf_counter() - started, 2),
         },
