@@ -530,6 +530,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guias/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard Streamlit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -723,12 +751,16 @@ apenas <code>pipelines</code> conhece todas as camadas.</p>
 <td>Regras puras: tipagem, normalização e deduplicação</td>
 </tr>
 <tr>
+<td><code>f1.transform.standings</code></td>
+<td>Pontos, classificação do campeonato e vencedores</td>
+</tr>
+<tr>
 <td><code>f1.load.writer</code></td>
 <td>Escrita atômica e idempotente em Parquet particionado</td>
 </tr>
 <tr>
 <td><code>f1.load.duckdb_catalog</code></td>
-<td>Uma view DuckDB por endpoint</td>
+<td>Uma view DuckDB por endpoint, em arquivo (pipeline) ou em memória (dashboard)</td>
 </tr>
 <tr>
 <td><code>f1.pipelines.main_pipeline</code></td>
@@ -737,6 +769,18 @@ apenas <code>pipelines</code> conhece todas as camadas.</p>
 <tr>
 <td><code>f1.__main__</code></td>
 <td>CLI (<code>argparse</code>)</td>
+</tr>
+<tr>
+<td><code>f1.streamlit_app</code></td>
+<td>Entrada do dashboard: navegação e filtros globais</td>
+</tr>
+<tr>
+<td><code>f1.app</code></td>
+<td>Apoio do dashboard: consultas DuckDB com cache, filtros, tabelas e gráficos</td>
+</tr>
+<tr>
+<td><code>f1.app_pages</code></td>
+<td>Uma página do dashboard por arquivo (scripts executados pelo Streamlit)</td>
 </tr>
 </tbody>
 </table>
