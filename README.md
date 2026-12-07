@@ -47,6 +47,9 @@ poetry run task docs   # mkdocs build --strict
 
 Para ver a documentação localmente: `poetry run mkdocs serve`.
 
+O [CI](.github/workflows/ci.yml) no GitHub Actions roda lint, testes e build da documentação
+em todo pull request e em cada push para `main` e `dev`.
+
 ## Documentação
 
 A documentação completa (setup, arquitetura, dicionário de dados e guias) está em
