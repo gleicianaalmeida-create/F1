@@ -298,6 +298,6 @@ class OpenF1Client:
         """
         try:
             detail = response.json().get("detail", "")
-        except ValueError, AttributeError:
+        except (ValueError, AttributeError):
             return False
         return isinstance(detail, str) and NO_RESULTS_DETAIL.lower() in detail.lower()

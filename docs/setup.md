@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-- Python **3.14** (o projeto fixa a versão em `.python-version`; com `pyenv` ela é selecionada automaticamente).
+- Python **3.12 ou superior** (para desenvolver, use o **3.14**: o projeto fixa a versão em `.python-version`; com `pyenv` ela é selecionada automaticamente).
 - [Poetry](https://python-poetry.org) 2.x. Use **apenas** o Poetry para gerenciar o ambiente e as dependências.
 
 ## Instalação

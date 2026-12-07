@@ -6,7 +6,7 @@ authors = [
     {name = "Gleiciana Almeida",email = "gleicianaaparecida@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.14.2,<4.0"
+requires-python = ">=3.12,<4.0"
 dependencies = [
     "httpx (>=0.29.0,<0.30.0)",
     "polars (>=2.2.0,<3.0.0)",

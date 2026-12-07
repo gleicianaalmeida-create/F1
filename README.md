@@ -8,7 +8,7 @@ particionado, com views no DuckDB para análise.
 
 ## Setup rápido
 
-Requisitos: Python 3.14 e [Poetry](https://python-poetry.org) 2.x.
+Requisitos: Python 3.12 ou superior (3.14 recomendado) e [Poetry](https://python-poetry.org) 2.x.
 
 ```bash
 poetry config virtualenvs.in-project true
