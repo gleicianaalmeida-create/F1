@@ -2,7 +2,9 @@
 
 Pipeline ETL em Python que extrai dados históricos de Fórmula 1 (2023 em diante) da
 [OpenF1](https://openf1.org), normaliza os dados com `polars` e grava em Parquet
-particionado, com views no DuckDB para análise.
+particionado, com views no DuckDB para análise e um dashboard em Streamlit.
+
+**📊 [Acesse o dashboard online](https://f1-gleiciana.streamlit.app/)**
 
 > A OpenF1 é um projeto não oficial, sem ligação com as empresas da Fórmula 1.
 
@@ -37,8 +39,9 @@ duckdb data/f1.duckdb "SELECT driver_number, min(lap_duration) FROM laps GROUP B
 
 ## Dashboard
 
-App Streamlit multipágina (Última corrida, Temporada, Voltas e Data Lake) sobre os Parquet
-de `data/`, com filtros globais de temporada, tipo de sessão e Grande Prêmio:
+App multipágina em Streamlit e Plotly (Última corrida, Temporada, Voltas e Data Lake) sobre os
+Parquet de `data/`, com filtros globais de temporada, tipo de sessão e Grande Prêmio. Para rodar
+localmente:
 
 ```bash
 poetry run streamlit run src/f1/streamlit_app.py
@@ -74,15 +77,3 @@ cada push para `main` e `dev`. Na `main`, se tudo passar, publica a documentaç�
 A documentação completa (setup, arquitetura, dicionário de dados e guias) está em
 [`docs/`](docs/index.md) e é publicada em
 <https://gleicianaalmeida-create.github.io/F1/> com MkDocs Material.
-
-## 📊 Dashboard Interativo (Streamlit)
-
-O projeto conta com uma aplicação multipágina em **Streamlit** e **Plotly** (`Última corrida`, `Temporada`, `Voltas` e `Data Lake`) conectada aos dados tratados do pipeline.
-
-**[Acesse o dashboard online](https://f1-gleiciana.streamlit.app/)**
-
-Para rodar localmente:
-
-```bash
-poetry run streamlit run src/f1/streamlit_app.py
-```
