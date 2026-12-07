@@ -22,6 +22,8 @@ Documentação gerada a partir das docstrings com `mkdocstrings`.
 
 ::: f1.transform.rules
 
+::: f1.transform.standings
+
 ## Load
 
 ::: f1.load.writer
@@ -34,6 +36,18 @@ Documentação gerada a partir das docstrings com `mkdocstrings`.
 
 ::: f1.__main__
 
+## Dashboard
+
+::: f1.app.queries
+
+::: f1.app.filters
+
+::: f1.app.tables
+
+::: f1.app.charts
+
 ## Utils
+
+::: f1.utils.formatting
 
 ::: f1.utils.logging

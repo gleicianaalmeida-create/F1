@@ -46,4 +46,5 @@ nav:
   - Dicionário de dados: dicionario-de-dados.md
   - Guias:
       - Executando os pipelines: guias/executando-pipelines.md
+      - Dashboard Streamlit: guias/dashboard.md
   - Referência do código: referencia.md
