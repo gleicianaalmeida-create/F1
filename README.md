@@ -74,3 +74,11 @@ cada push para `main` e `dev`. Na `main`, se tudo passar, publica a documentaç�
 A documentação completa (setup, arquitetura, dicionário de dados e guias) está em
 [`docs/`](docs/index.md) e é publicada em
 <https://gleicianaalmeida-create.github.io/F1/> com MkDocs Material.
+
+## 📊 Dashboard Interativo (Streamlit)
+
+O projeto conta com uma aplicação multipágina em **Streamlit** e **Plotly** (`Última corrida`, `Temporada`, `Voltas` e `Data Lake`) conectada aos dados tratados do pipeline.
+
+```bash
+poetry run streamlit run src/f1/streamlit_app.py
+```
