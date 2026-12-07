@@ -79,6 +79,10 @@ A documentação completa (setup, arquitetura, dicionário de dados e guias) est
 
 O projeto conta com uma aplicação multipágina em **Streamlit** e **Plotly** (`Última corrida`, `Temporada`, `Voltas` e `Data Lake`) conectada aos dados tratados do pipeline.
 
+**[Acesse o dashboard online](https://f1-gleiciana.streamlit.app/)**
+
+Para rodar localmente:
+
 ```bash
 poetry run streamlit run src/f1/streamlit_app.py
 ```
