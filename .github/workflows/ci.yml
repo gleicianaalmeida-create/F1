@@ -32,8 +32,6 @@ jobs:
             run: poetry check --lock && poetry run ruff check . && poetry run ruff format --check .
           - name: Testes
             run: poetry run task test
-          - name: Documentação
-            run: poetry run task docs
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,3 +50,34 @@ jobs:
 
       - name: ${{ matrix.name }}
         run: ${{ matrix.run }}
+
+  deploy-docs:
+    name: Deploy da documentação
+    # Publica só a partir da main, depois que lint e testes passam.
+    if: github.ref == 'refs/heads/main'
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # push no branch gh-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # traz o gh-pages, para preservar o histórico dele
+
+      - name: Instalar Poetry
+        run: pipx install "poetry==${POETRY_VERSION}"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: poetry
+
+      - name: Instalar dependências
+        run: poetry install --with dev,docs --no-interaction
+
+      - name: Publicar no GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          poetry run mkdocs gh-deploy --strict --force
