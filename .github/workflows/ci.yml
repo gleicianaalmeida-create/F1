@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um novo push cancela a execução anterior do mesmo branch ou PR.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  POETRY_VERSION: "2.5.2"
+
+jobs:
+  ci:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # `task lint` corrige arquivos; no CI a verificação não altera nada.
+          - name: Lint
+            run: poetry check --lock && poetry run ruff check . && poetry run ruff format --check .
+          - name: Testes
+            run: poetry run task test
+          - name: Documentação
+            run: poetry run task docs
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Instalar Poetry
+        run: pipx install "poetry==${POETRY_VERSION}"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: poetry
+
+      - name: Instalar dependências
+        run: poetry install --with dev,docs --no-interaction
+
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
