@@ -23,6 +23,7 @@ Reprocessar o mesmo ano ou evento substitui as partições, sem duplicar dados.
 
 - [Setup](setup.md): instalação com Poetry e variáveis de ambiente.
 - [Executando os pipelines](guias/executando-pipelines.md): comandos e exemplos de consulta.
+- [Dashboard Streamlit](guias/dashboard.md): páginas, filtros e cálculo dos pontos.
 - [Arquitetura](arquitetura.md): camadas, fluxo e decisões.
 - [Dicionário de dados](dicionario-de-dados.md): tabelas, colunas e tipos.
 - [Referência do código](referencia.md): documentação gerada a partir das docstrings.

@@ -14,6 +14,7 @@ import polars as pl
 from dash import Dash, Input, Output, State, dcc, html
 
 from f1.config.settings import get_settings
+from f1.utils.formatting import fmt_laptime
 
 logger = logging.getLogger(__name__)
 
@@ -199,24 +200,6 @@ def _acronyms(data: F1Data, session_key: int | None) -> dict[int, str]:
 
 
 # --- Formatação -----------------------------------------------------------------------
-def fmt_laptime(seconds: float | None) -> str:
-    """Formata segundos como `m:ss.sss` (ou `h:mm:ss.sss` acima de uma hora).
-
-    Args:
-        seconds: Duração em segundos.
-
-    Returns:
-        Texto formatado, ou `—` quando não há valor.
-    """
-    if seconds is None:
-        return "—"
-    hours, rest = divmod(seconds, 3600)
-    minutes, secs = divmod(rest, 60)
-    if hours:
-        return f"{int(hours)}:{int(minutes):02d}:{secs:06.3f}"
-    return f"{int(minutes)}:{secs:06.3f}"
-
-
 def assign_slots(selected: list[int], previous: dict[str, int] | None) -> dict[str, int]:
     """Atribui a cada piloto um slot de cor estável.
 
