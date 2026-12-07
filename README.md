@@ -47,7 +47,19 @@ poetry run task docs   # mkdocs build --strict
 
 Para ver a documentação localmente: `poetry run mkdocs serve`.
 
+Para rodar lint e formatação a cada commit, ative o [pre-commit](.pre-commit-config.yaml) uma
+vez por clone:
+
+```bash
+poetry run pre-commit install
+poetry run pre-commit run --all-files   # opcional: verifica o projeto inteiro
+```
+
+O [CI](.github/workflows/ci.yml) no GitHub Actions roda lint e testes em todo pull request e em
+cada push para `main` e `dev`. Na `main`, se tudo passar, publica a documentação no GitHub Pages.
+
 ## Documentação
 
 A documentação completa (setup, arquitetura, dicionário de dados e guias) está em
-[`docs/`](docs/index.md) e é publicada com MkDocs Material (`poetry run mkdocs serve`).
+[`docs/`](docs/index.md) e é publicada em
+<https://gleicianaalmeida-create.github.io/F1/> com MkDocs Material.
