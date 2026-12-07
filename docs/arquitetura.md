@@ -22,10 +22,14 @@ apenas `pipelines` conhece todas as camadas.
 | `f1.extract.openf1` | `fetch_meetings`, `fetch_sessions`, `fetch_by_session` |
 | `f1.transform.schemas` | Schema polars de cada endpoint |
 | `f1.transform.rules` | Regras puras: tipagem, normalização e deduplicação |
+| `f1.transform.standings` | Pontos, classificação do campeonato e vencedores |
 | `f1.load.writer` | Escrita atômica e idempotente em Parquet particionado |
-| `f1.load.duckdb_catalog` | Uma view DuckDB por endpoint |
+| `f1.load.duckdb_catalog` | Uma view DuckDB por endpoint, em arquivo (pipeline) ou em memória (dashboard) |
 | `f1.pipelines.main_pipeline` | Orquestração do fluxo |
 | `f1.__main__` | CLI (`argparse`) |
+| `f1.streamlit_app` | Entrada do dashboard: navegação e filtros globais |
+| `f1.app` | Apoio do dashboard: consultas DuckDB com cache, filtros, tabelas e gráficos |
+| `f1.app_pages` | Uma página do dashboard por arquivo (scripts executados pelo Streamlit) |
 
 ## Fluxo
 

@@ -3,7 +3,7 @@ import polars as pl
 import pytest
 
 from f1.exceptions import LoadError
-from f1.load.duckdb_catalog import refresh_views
+from f1.load.duckdb_catalog import open_catalog, refresh_views
 from f1.load.writer import Partition, write_parquet
 
 
@@ -62,3 +62,14 @@ def test_refresh_views_wraps_duckdb_errors(tmp_path, data_dir, mocker):
 
     with pytest.raises(LoadError):
         refresh_views(tmp_path / "f1.duckdb", data_dir)
+
+
+def test_open_catalog_reads_in_memory_and_skips_missing_endpoints(data_dir):
+    with open_catalog(data_dir, ["laps", "pit"]) as con:
+        assert con.execute("SHOW TABLES").fetchall() == [("laps",)]
+        assert con.execute("SELECT count(*) FROM laps").fetchone() == (3,)
+
+
+def test_open_catalog_rejects_unknown_endpoint(data_dir):
+    with pytest.raises(ValueError, match="car_data"):
+        open_catalog(data_dir, ["car_data"])

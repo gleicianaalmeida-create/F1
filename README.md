@@ -35,6 +35,17 @@ Os arquivos ficam em `data/<endpoint>/year=<ano>/...parquet` e as views em `data
 duckdb data/f1.duckdb "SELECT driver_number, min(lap_duration) FROM laps GROUP BY ALL"
 ```
 
+## Dashboard
+
+App Streamlit multipágina (Última corrida, Temporada, Voltas e Data Lake) sobre os Parquet
+de `data/`, com filtros globais de temporada, tipo de sessão e Grande Prêmio:
+
+```bash
+poetry run streamlit run src/f1/streamlit_app.py
+```
+
+Detalhes em [docs/guias/dashboard.md](docs/guias/dashboard.md).
+
 ## Desenvolvimento
 
 Atalhos definidos com [taskipy](https://github.com/taskipy/taskipy) (`poetry run task --list`):

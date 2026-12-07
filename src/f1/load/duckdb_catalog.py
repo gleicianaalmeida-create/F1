@@ -68,3 +68,37 @@ def refresh_views(
 
     logger.info("Views do DuckDB atualizadas: %s", ", ".join(available), extra={"path": db_path})
     return available
+
+
+def open_catalog(data_dir: Path, endpoints: Iterable[str]) -> duckdb.DuckDBPyConnection:
+    """Abre um DuckDB em memória com as views dos endpoints pedidos.
+
+    Serve para leitura (dashboard): não abre o arquivo `f1.duckdb`, então não disputa o
+    lock com o pipeline. Datas com fuso são devolvidas em UTC.
+
+    Args:
+        data_dir: Diretório raiz dos dados.
+        endpoints: Endpoints a publicar; os que não têm arquivos ficam sem view.
+
+    Returns:
+        Conexão aberta; quem chama deve fechá-la.
+
+    Raises:
+        ValueError: Se algum endpoint não fizer parte do MVP.
+        LoadError: Se o DuckDB falhar ao criar as views.
+    """
+    names = list(endpoints)
+    unknown = [name for name in names if name not in ENDPOINTS]
+    if unknown:
+        raise ValueError(f"Endpoints desconhecidos: {unknown}")
+
+    con = duckdb.connect()
+    try:
+        con.execute("SET TimeZone = 'UTC'")
+        for name in names:
+            if any((data_dir / name).rglob("*.parquet")):
+                con.execute(_view_sql(name, data_dir))
+    except duckdb.Error as exc:
+        con.close()
+        raise LoadError(f"Falha ao ler os Parquet de {data_dir}") from exc
+    return con
