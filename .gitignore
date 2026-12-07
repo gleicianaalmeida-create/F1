@@ -1,129 +1,51 @@
-# Criado por https://www.toptal.com/developers/gitignore/api/python,visualstudiocode
-# Edite em https://www.toptal.com/developers/gitignore?templates=python,visualstudiocode
-
-### Python ###
-# Arquivos compilados em bytecode / otimizados / DLL
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Extensões C
 *.so
 
-# Distribuição / embalagem
+# Distribuição e empacotamento
 .Python
-construir/
+build/
 develop-eggs/
 dist/
 downloads/
-ovos/
-.ovos/
+eggs/
+.eggs/
 lib/
 lib64/
-partes/
+parts/
 sdist/
 var/
-rodas/
-compartilhar/rodas-python/
+wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-MANIFESTO
+MANIFEST
 
-# PyInstaller
-Normalmente, esses arquivos são criados por um script Python a partir de um modelo.
-# Antes que o PyInstaller construa o executável, para que a data/outras informações sejam inseridas nele.
-*.manifesto
-*.spec
-
-# Logs do instalador
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Relatórios de teste unitário/cobertura
+# Testes e cobertura
 htmlcov/
 .tox/
 .nox/
-.cobertura
-.cobertura.*
+.coverage
+.coverage.*
 .cache
 nosetests.xml
 coverage.xml
 *.cover
-*.py,capa
-.hipótese/
+*.py,cover
+.hypothesis/
 .pytest_cache/
-capa/
 
-# Traduções
-*.mo
-*.pot
-
-# Coisas do Django:
+# Logs
 *.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
 
-# Coisas do Flask:
-instância/
-.webassets-cache
-
-# Coisas do Scrapy:
-.scrapy
-
-# Documentação do Sphinx
-docs/_build/
-
-# PyBuilder
-.pybuilder/
-target/
-
-# Jupyter Notebook
+# Jupyter e IPython
 .ipynb_checkpoints
-
-# IPython
 profile_default/
 ipython_config.py
 
-# pyenv
-# Para uma biblioteca ou pacote, talvez você queira ignorar esses arquivos, pois o código é
-# Projetado para ser executado em vários ambientes; caso contrário, faça o check-in:
-# .python-version
-
-# pipenv
-# De acordo com pypa/pipenv#598, é recomendável incluir Pipfile.lock no controle de versão.
-# No entanto, em caso de colaboração, se houver dependências específicas da plataforma ou dependências
-# Por não ter suporte multiplataforma, o pipenv pode instalar dependências que não funcionam ou não funcionam.
-# Instale todas as dependências necessárias.
-#Pipfile.lock
-
-# poesia
-Assim como o Pipfile.lock, geralmente é recomendável incluir o poetry.lock no controle de versão.
-# Isso é especialmente recomendado para pacotes binários para garantir a reprodutibilidade e é mais
-# Geralmente ignorado pelas bibliotecas.
-# https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-#poesia.lock
-
-# pdm
-Assim como o Pipfile.lock, geralmente é recomendável incluir o pdm.lock no controle de versão.
-#pdm.lock
-O pdm armazena configurações de todo o projeto em .pdm.toml, mas é recomendável não incluí-lo.
-# no controle de versão.
-# https://pdm.fming.dev/#use-with-ide
-.pdm.toml
-
-# PEP 582; usado por exemplo em github.com/David-OConnor/pyflow e github.com/pdm-project/pdm
-__pypackages__/
-
-# Coisas de aipo
-celerybeat-schedule
-celerybeat.pid
-
-# Arquivos analisados ​​pelo SageMath
-*.sage.py
-
-# Ambientes
+# Ambientes e segredos
 .env
 .venv
 env/
@@ -131,65 +53,26 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.streamlit/secrets.toml
 
-# Configurações do projeto Spyder
-.spyderproject
-.spyproject
-
-# Configurações do projeto com corda
-.projeto de corda
-
-# documentação mkdocs
+# Documentação gerada pelo MkDocs
 /site
 
-# mypy
+# Lint e verificação de tipos
+.ruff_cache/
 .mypy_cache/
 .dmypy.json
 dmypy.json
-
-# Verificador de tipo Pyre
 .pyre/
-
-# analisador de tipo estático pytype
 .pytype/
-
-# Símbolos de depuração do Cython
-cython_debug/
-
-# PyCharm
-O modelo específico da JetBrains é mantido em um arquivo JetBrains.gitignore separado que pode
-# Pode ser encontrado em https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-# e pode ser adicionado ao .gitignore global ou mesclado a este arquivo. Para uma abordagem mais drástica.
-# Opção (não recomendada): você pode descomentar a seguinte linha para ignorar toda a pasta de ideias.
-#.idea/
-
-### Patch Python ###
-# Arquivo de configuração local do Poetry - https://python-poetry.org/docs/configuration/#local-configuration
-poesia.toml
-
-# áspero
-.ruff_cache/
-
-# Arquivos de configuração LSP
 pyrightconfig.json
 
-### VisualStudioCode ###
+# Visual Studio Code
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/*.code-snippets
-
-# Histórico Local para Visual Studio Code
 .history/
-
-# Extensões do Visual Studio Code criadas
 *.vsix
-
-### Patch do Visual Studio Code ###
-# Ignorar todo o histórico local dos arquivos
-.história
-.ionídeo
-
-# Fim de https://www.toptal.com/developers/gitignore/api/python,visualstudiocode
